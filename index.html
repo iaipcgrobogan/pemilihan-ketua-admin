@@ -4,107 +4,400 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administrator Pemilihan PC IAI Grobogan</title>
+  <title>Dashboard Admin | Pemilihan Ketua PC IAI Grobogan</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
+    :root {
+      --red: #8e1b2d;
+      --red-dark: #641322;
+      --red-light: #f8e9ec;
+      --silver: #c5c9ce;
+      --silver-light: #f1f2f4;
+      --white: #ffffff;
+      --text: #252a31;
+      --muted: #747b84;
+      --green: #188653;
+      --shadow: 0 8px 28px rgba(35, 35, 35, .07);
+    }
+
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      min-height: 100vh;
       font-family: Arial, sans-serif;
-      background: #edf5ef;
-      color: #173c2b;
+      background: #eceef1;
+      color: var(--text);
+    }
+
+    button { font-family: inherit; cursor: pointer; }
+
+    .topbar {
+      height: 76px;
+      background: linear-gradient(110deg, var(--red-dark), var(--red));
+      color: white;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
+      justify-content: space-between;
+      padding: 0 30px;
+      box-shadow: 0 3px 12px #0002;
     }
 
-    .container {
-      width: 100%;
-      max-width: 480px;
-      background: white;
-      border-radius: 18px;
-      padding: 30px;
-      box-shadow: 0 10px 35px #173c2b15;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
     }
 
-    h1 { margin-top: 0; font-size: 25px; }
-    p { color: #64746a; line-height: 1.5; }
-
-    label {
-      display: block;
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      border: 2px solid #d9dce0;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
       font-weight: bold;
-      margin: 18px 0 8px;
-    }
-
-    input {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #cbd9ce;
-      border-radius: 9px;
-      font-size: 15px;
-    }
-
-    button {
-      width: 100%;
-      border: 0;
-      border-radius: 9px;
-      padding: 14px;
-      margin-top: 20px;
-      background: #087d42;
       color: white;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
+      background: #ffffff18;
     }
 
-    button:disabled { opacity: .6; cursor: wait; }
+    .brand h1 {
+      font-size: 17px;
+      margin: 0 0 4px;
+    }
 
-    .status {
-      margin-top: 18px;
-      padding: 13px;
-      border-radius: 9px;
-      background: #f1f5f2;
-      color: #45564b;
+    .brand small {
+      color: #e5d7da;
+      font-size: 12px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .admin-email {
+      font-size: 13px;
+      color: #f3e9eb;
+    }
+
+    .logout {
+      padding: 10px 17px;
+      background: #ffffff;
+      color: var(--red);
+      border: 0;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .main {
+      max-width: 1450px;
+      margin: auto;
+      padding: 28px;
+    }
+
+    .welcome {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+      margin: 0 0 7px;
+      font-size: 25px;
+      color: var(--red-dark);
+    }
+
+    .welcome p {
+      margin: 0;
+      color: var(--muted);
       font-size: 14px;
-      white-space: pre-wrap;
+    }
+
+    .refresh {
+      background: var(--white);
+      border: 1px solid var(--silver);
+      color: var(--red);
+      border-radius: 9px;
+      padding: 12px 17px;
+      font-weight: bold;
+    }
+
+    .refresh:hover, .logout:hover {
+      opacity: .85;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 27px 0 14px;
+      color: #444a52;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid #e0e2e5;
+      border-radius: 14px;
+      padding: 21px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--red);
+    }
+
+    .stat-card.silver::before { background: #9299a2; }
+    .stat-card.green::before { background: var(--green); }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 13px;
+    }
+
+    .stat-number {
+      font-size: 31px;
+      font-weight: 800;
+      color: var(--red-dark);
+      line-height: 1.1;
+    }
+
+    .stat-card.silver .stat-number { color: #555d67; }
+    .stat-card.green .stat-number { color: var(--green); }
+
+    .stat-note {
+      font-size: 11px;
+      color: #9399a1;
+      margin-top: 9px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #e0e2e5;
+      border-radius: 14px;
+      padding: 23px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      margin: 0 0 20px;
+      font-size: 16px;
+      color: var(--red-dark);
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 17px;
+      background: #e7e8eb;
+      border-radius: 30px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--red-dark), #bd5363);
+      border-radius: 30px;
+      transition: width .5s ease;
+    }
+
+    .progress-caption {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid #eceef0;
+      font-size: 13px;
+    }
+
+    .summary-row:last-child { border: 0; }
+
+    .summary-row strong { color: var(--red-dark); }
+
+    .system-status {
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-radius: 10px;
+      background: #f4f5f6;
+      border: 1px solid #e0e2e5;
+      color: #555d67;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .system-status.success {
+      background: #e8f6ee;
+      color: #137343;
+      border-color: #c8e8d5;
+    }
+
+    .system-status.error {
+      background: #fff0f0;
+      color: #a52626;
+      border-color: #f1caca;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 25px 10px;
+      color: #9298a0;
+      font-size: 12px;
+    }
+
+    .login-wrap {
+      min-height: calc(100vh - 76px);
+      display: grid;
+      place-items: center;
+      padding: 25px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: white;
+      padding: 32px;
+      border-radius: 17px;
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--red);
+    }
+
+    .login-card h2 {
+      margin: 0 0 8px;
+      color: var(--red-dark);
+    }
+
+    .login-card p {
+      color: var(--muted);
+      font-size: 13px;
       line-height: 1.5;
     }
 
-    .hidden { display: none; }
+    .login-card label {
+      display: block;
+      margin: 17px 0 8px;
+      font-size: 13px;
+      font-weight: bold;
+    }
 
-    .success { background: #e5f7eb; color: #087d42; }
-    .error { background: #fff0f0; color: #b42318; }
+    .login-card input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--silver);
+      border-radius: 8px;
+      font-size: 14px;
+    }
 
-    .small {
-      font-size: 12px;
-      text-align: center;
+    .login-card button {
+      width: 100%;
       margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      background: var(--red);
+      font-weight: bold;
+    }
+
+    .hidden { display: none !important; }
+
+    @media(max-width: 950px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .content-grid { grid-template-columns: 1fr; }
+    }
+
+    @media(max-width: 600px) {
+      .topbar { padding: 0 15px; height: auto; min-height: 70px; }
+      .brand h1 { font-size: 13px; }
+      .brand small { font-size: 10px; }
+      .admin-email { display: none; }
+      .main { padding: 19px 14px; }
+      .welcome { align-items: flex-start; flex-direction: column; }
+      .welcome h2 { font-size: 21px; }
+      .stats-grid { gap: 11px; }
+      .stat-card { padding: 17px 14px; }
+      .stat-number { font-size: 25px; }
+      .stat-label { font-size: 12px; }
+      .panel { padding: 18px; }
     }
   </style>
 </head>
 
 <body>
-  <main class="container">
-    <section id="loginSection">
-      <h1>Administrator Pemilihan</h1>
-      <p>PC Ikatan Apoteker Indonesia Kabupaten Grobogan</p>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">IAI</div>
+      <div>
+        <h1>ADMINISTRATOR PEMILIHAN</h1>
+        <small>PC Ikatan Apoteker Indonesia Kabupaten Grobogan</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span id="adminEmail" class="admin-email"></span>
+      <button id="logoutButton" class="logout hidden">
+        KELUAR
+      </button>
+    </div>
+  </header>
+
+  <!-- LOGIN -->
+
+  <section id="loginSection" class="login-wrap">
+    <div class="login-card">
+      <h2>Login Administrator</h2>
+      <p>Silakan masuk menggunakan akun administrator resmi.</p>
 
       <form id="loginForm">
-        <label for="email">Email Administrator</label>
+        <label>Email Administrator</label>
         <input
           id="email"
           type="email"
           autocomplete="username"
           required
-          placeholder="Email admin"
+          placeholder="Email administrator"
         >
 
-        <label for="password">Password</label>
+        <label>Password</label>
         <input
           id="password"
           type="password"
@@ -117,26 +410,145 @@
           MASUK ADMIN
         </button>
       </form>
-    </section>
 
-    <section id="dashboardSection" class="hidden">
-      <h1>Administrator</h1>
-      <p id="adminIdentity"></p>
+      <div id="loginMessage" class="system-status hidden"></div>
+    </div>
+  </section>
 
-      <div id="connectionStatus" class="status">
-        Memeriksa koneksi...
+  <!-- DASHBOARD -->
+
+  <main id="dashboardSection" class="main hidden">
+
+    <div class="welcome">
+      <div>
+        <h2>Dashboard Monitoring</h2>
+        <p>Ringkasan data dan perkembangan Pemilihan Ketua PC IAI Grobogan.</p>
       </div>
 
-      <button id="logoutButton" type="button">
-        KELUAR
+      <button id="refreshButton" class="refresh">
+        ↻ Perbarui Data
       </button>
+    </div>
+
+    <div class="section-title">STATISTIK PESERTA PEMILIHAN</div>
+
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <div class="stat-label">Total Seluruh Peserta</div>
+        <div class="stat-number" id="totalPemilih">-</div>
+        <div class="stat-note">Seluruh data terdaftar</div>
+      </article>
+
+      <article class="stat-card green">
+        <div class="stat-label">Peserta Aktif</div>
+        <div class="stat-number" id="pemilihAktif">-</div>
+        <div class="stat-note">Memiliki hak memilih</div>
+      </article>
+
+      <article class="stat-card silver">
+        <div class="stat-label">Peserta Nonaktif</div>
+        <div class="stat-number" id="pemilihNonaktif">-</div>
+        <div class="stat-note">Tidak memiliki hak memilih</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-label">Kandidat Aktif</div>
+        <div class="stat-number" id="kandidatAktif">-</div>
+        <div class="stat-note">Kandidat terdaftar</div>
+      </article>
+
     </section>
 
-    <div id="message" class="status hidden"></div>
+    <div class="section-title">MONITORING PARTISIPASI PEMILIH</div>
 
-    <p class="small">
-      Sistem Administrasi Pemilihan Ketua PC IAI Grobogan
-    </p>
+    <section class="stats-grid">
+
+      <article class="stat-card green">
+        <div class="stat-label">Sudah Memilih</div>
+        <div class="stat-number" id="sudahMemilih">-</div>
+        <div class="stat-note">Peserta yang telah memberikan suara</div>
+      </article>
+
+      <article class="stat-card silver">
+        <div class="stat-label">Belum Memilih</div>
+        <div class="stat-number" id="belumMemilih">-</div>
+        <div class="stat-note">Peserta aktif yang belum memilih</div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-label">Total Suara Masuk</div>
+        <div class="stat-number" id="totalSuara">-</div>
+        <div class="stat-note">Data suara pada database</div>
+      </article>
+
+      <article class="stat-card green">
+        <div class="stat-label">Partisipasi Pemilih</div>
+        <div class="stat-number" id="partisipasi">-</div>
+        <div class="stat-note">Persentase dari peserta aktif</div>
+      </article>
+
+    </section>
+
+    <section class="content-grid">
+
+      <article class="panel">
+        <h3>Persentase Partisipasi Pemilih</h3>
+
+        <div class="progress-info">
+          <span>Progres pemilihan</span>
+          <strong id="progressText">0%</strong>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div class="progress-caption" id="progressCaption">
+          Menunggu data statistik...
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>Ringkasan Pemilihan</h3>
+
+        <div class="summary-row">
+          <span>Total peserta</span>
+          <strong id="summaryTotal">-</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Peserta aktif</span>
+          <strong id="summaryAktif">-</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Sudah memilih</span>
+          <strong id="summaryMemilih">-</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Belum memilih</span>
+          <strong id="summaryBelum">-</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Kandidat aktif</span>
+          <strong id="summaryKandidat">-</strong>
+        </div>
+      </article>
+
+    </section>
+
+    <div id="systemStatus" class="system-status">
+      Memuat statistik pemilihan...
+    </div>
+
+    <div class="footer">
+      Sistem Administrasi Pemilihan Ketua PC IAI Grobogan<br>
+      Dashboard Administrator
+    </div>
+
   </main>
 
   <script>
@@ -144,10 +556,10 @@
     // KONFIGURASI SUPABASE
     // ==========================================
 
-    const SUPABASE_URL = "https://benuawmjmfoijioheeil.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_IA5IlDh-63orGo4Ws2xDJg_IavfKKUW";
+    const SUPABASE_URL = "ISI_PROJECT_URL";
+    const SUPABASE_PUBLISHABLE_KEY = "ISI_PUBLISHABLE_KEY";
 
-    const { createClient } = supabase;
+    const { createClient } = window.supabase;
 
     const db = createClient(
       SUPABASE_URL,
@@ -155,7 +567,7 @@
     );
 
     // ==========================================
-    // ELEMEN HALAMAN
+    // ELEMEN
     // ==========================================
 
     const loginSection =
@@ -164,166 +576,239 @@
     const dashboardSection =
       document.getElementById("dashboardSection");
 
-    const loginForm =
-      document.getElementById("loginForm");
+    const loginMessage =
+      document.getElementById("loginMessage");
+
+    const systemStatus =
+      document.getElementById("systemStatus");
 
     const loginButton =
       document.getElementById("loginButton");
 
-    const message =
-      document.getElementById("message");
-
-    const connectionStatus =
-      document.getElementById("connectionStatus");
+    const logoutButton =
+      document.getElementById("logoutButton");
 
     // ==========================================
-    // PESAN STATUS
+    // FORMAT ANGKA
     // ==========================================
 
-    function showMessage(text, type = "") {
-      message.textContent = text;
-      message.className = "status";
-
-      if (type) {
-        message.classList.add(type);
-      }
-
-      message.classList.remove("hidden");
+    function numberFormat(value) {
+      return Number(value || 0).toLocaleString("id-ID");
     }
 
-    function showLogin() {
+    function setText(id, value) {
+      document.getElementById(id).textContent = value;
+    }
+
+    // ==========================================
+    // ROLE ADMIN
+    // ==========================================
+
+    function verifyAdmin(user) {
+      return user &&
+        user.app_metadata &&
+        user.app_metadata.role === "admin";
+    }
+
+    // ==========================================
+    // TAMPILAN LOGIN
+    // ==========================================
+
+    function showLogin(message = "") {
       loginSection.classList.remove("hidden");
       dashboardSection.classList.add("hidden");
+      logoutButton.classList.add("hidden");
+
+      if (message) {
+        loginMessage.textContent = message;
+        loginMessage.className = "system-status error";
+      }
     }
 
     // ==========================================
-    // PEMERIKSAAN ROLE ADMIN
-    // ==========================================
-
-    async function verifyAdmin(user) {
-      const role = user?.app_metadata?.role;
-
-      if (role !== "admin") {
-        await db.auth.signOut();
-
-        throw new Error(
-          "Akun ini belum memiliki hak administrator."
-        );
-      }
-
-      return true;
-    }
-
-    // ==========================================
-    // CEK EDGE FUNCTION
-    // ==========================================
-
-    async function checkBackend() {
-      connectionStatus.textContent =
-        "Menghubungkan ke Edge Function rapid-processor...";
-
-      connectionStatus.className = "status";
-
-      const { data, error } =
-        await db.functions.invoke("rapid-processor", {
-          body: {
-            action: "health"
-          }
-        });
-
-      if (error) {
-        throw new Error(
-          "Koneksi Edge Function gagal: " + error.message
-        );
-      }
-
-      if (!data || data.success !== true) {
-        throw new Error(
-          data?.message || "Backend belum memberikan respons sukses."
-        );
-      }
-
-      connectionStatus.textContent =
-        "BERHASIL TERHUBUNG\n\n" +
-        "Backend: " + data.message + "\n" +
-        "Database: " + data.database;
-
-      connectionStatus.className =
-        "status success";
-    }
-
-    // ==========================================
-    // TAMPILKAN DASHBOARD SEMENTARA
+    // TAMPILKAN DASHBOARD
     // ==========================================
 
     async function openDashboard(user) {
-      await verifyAdmin(user);
+      if (!verifyAdmin(user)) {
+        await db.auth.signOut();
+        showLogin("Akun ini tidak memiliki hak administrator.");
+        return;
+      }
 
       loginSection.classList.add("hidden");
       dashboardSection.classList.remove("hidden");
+      logoutButton.classList.remove("hidden");
 
-      document.getElementById("adminIdentity").textContent =
-        "Login sebagai: " + user.email;
+      setText("adminEmail", user.email || "Administrator");
 
-      await checkBackend();
+      await loadDashboard();
     }
 
     // ==========================================
-    // LOGIN ADMIN
+    // AMBIL DATA DASHBOARD DARI EDGE FUNCTION
     // ==========================================
 
-    loginForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
+    async function loadDashboard() {
+      const refreshButton =
+        document.getElementById("refreshButton");
 
-      loginButton.disabled = true;
-      loginButton.textContent = "MEMERIKSA LOGIN...";
+      refreshButton.disabled = true;
+      refreshButton.textContent = "Memuat data...";
 
-      message.classList.add("hidden");
+      systemStatus.className = "system-status";
+      systemStatus.textContent =
+        "Mengambil statistik dari database Supabase...";
 
       try {
-        const email =
-          document.getElementById("email").value.trim();
-
-        const password =
-          document.getElementById("password").value;
-
         const { data, error } =
-          await db.auth.signInWithPassword({
-            email,
-            password
+          await db.functions.invoke("rapid-processor", {
+            body: {
+              action: "adminDashboard"
+            }
           });
 
         if (error) {
-          throw error;
+          throw new Error(error.message);
         }
 
-        await openDashboard(data.user);
+        if (!data || data.success !== true) {
+          throw new Error(
+            data?.message || "Gagal memuat dashboard."
+          );
+        }
+
+        renderDashboard(data.stats);
+
+        systemStatus.className =
+          "system-status success";
+
+        systemStatus.textContent =
+          "KONEKSI BERHASIL | " +
+          "Statistik berhasil diperbarui dari Supabase.";
 
       } catch (error) {
-        showLogin();
+        console.error("Dashboard:", error);
 
-        showMessage(
-          error.message || "Login gagal.",
-          "error"
-        );
+        systemStatus.className =
+          "system-status error";
+
+        systemStatus.textContent =
+          "GAGAL MEMUAT DATA: " + error.message;
 
       } finally {
-        loginButton.disabled = false;
-        loginButton.textContent = "MASUK ADMIN";
+        refreshButton.disabled = false;
+        refreshButton.textContent = "↻ Perbarui Data";
       }
-    });
+    }
+
+    // ==========================================
+    // TAMPILKAN STATISTIK
+    // ==========================================
+
+    function renderDashboard(stats) {
+      const total = Number(stats.total_pemilih || 0);
+      const aktif = Number(stats.pemilih_aktif || 0);
+      const nonaktif = Number(stats.pemilih_nonaktif || 0);
+      const memilih = Number(stats.sudah_memilih || 0);
+      const belum = Number(stats.belum_memilih || 0);
+      const kandidat = Number(stats.kandidat_aktif || 0);
+      const suara = Number(stats.total_suara || 0);
+      const persen = Number(stats.partisipasi || 0);
+
+      setText("totalPemilih", numberFormat(total));
+      setText("pemilihAktif", numberFormat(aktif));
+      setText("pemilihNonaktif", numberFormat(nonaktif));
+      setText("sudahMemilih", numberFormat(memilih));
+      setText("belumMemilih", numberFormat(belum));
+      setText("kandidatAktif", numberFormat(kandidat));
+      setText("totalSuara", numberFormat(suara));
+      setText("partisipasi", persen.toFixed(2) + "%");
+
+      setText("progressText", persen.toFixed(2) + "%");
+
+      document.getElementById("progressFill").style.width =
+        Math.min(100, Math.max(0, persen)) + "%";
+
+      setText(
+        "progressCaption",
+        numberFormat(memilih) +
+        " dari " +
+        numberFormat(aktif) +
+        " peserta aktif telah menggunakan hak pilih."
+      );
+
+      setText("summaryTotal", numberFormat(total));
+      setText("summaryAktif", numberFormat(aktif));
+      setText("summaryMemilih", numberFormat(memilih));
+      setText("summaryBelum", numberFormat(belum));
+      setText("summaryKandidat", numberFormat(kandidat));
+    }
+
+    // ==========================================
+    // LOGIN
+    // ==========================================
+
+    document
+      .getElementById("loginForm")
+      .addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        loginButton.disabled = true;
+        loginButton.textContent = "MEMERIKSA LOGIN...";
+
+        loginMessage.classList.add("hidden");
+
+        try {
+          const email =
+            document.getElementById("email").value.trim();
+
+          const password =
+            document.getElementById("password").value;
+
+          const { data, error } =
+            await db.auth.signInWithPassword({
+              email,
+              password
+            });
+
+          if (error) throw error;
+
+          if (!verifyAdmin(data.user)) {
+            await db.auth.signOut();
+            throw new Error(
+              "Akun belum memiliki role administrator."
+            );
+          }
+
+          await openDashboard(data.user);
+
+        } catch (error) {
+          showLogin(error.message);
+
+        } finally {
+          loginButton.disabled = false;
+          loginButton.textContent = "MASUK ADMIN";
+        }
+      });
+
+    // ==========================================
+    // PERBARUI DATA
+    // ==========================================
+
+    document
+      .getElementById("refreshButton")
+      .addEventListener("click", loadDashboard);
 
     // ==========================================
     // LOGOUT
     // ==========================================
 
-    document
-      .getElementById("logoutButton")
-      .addEventListener("click", async () => {
-        await db.auth.signOut();
-        showLogin();
-        showMessage("Anda sudah keluar.");
-      });
+    logoutButton.addEventListener("click", async () => {
+      await db.auth.signOut();
+      showLogin("Anda telah keluar dari sistem.");
+    });
 
     // ==========================================
     // PEMULIHAN SESI
@@ -338,15 +823,18 @@
 
         if (data.session?.user) {
           await openDashboard(data.session.user);
+        } else {
+          showLogin();
         }
 
       } catch (error) {
-        showLogin();
-        showMessage(error.message, "error");
+        showLogin(error.message);
       }
     }
 
     restoreSession();
+
   </script>
+
 </body>
 </html>
