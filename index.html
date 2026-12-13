@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Pemilihan PC IAI Grobogan</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #edf5ef;
+      color: #173c2b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: white;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 10px 35px #173c2b15;
+    }
+
+    h1 { margin-top: 0; font-size: 25px; }
+    p { color: #64746a; line-height: 1.5; }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 18px 0 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd9ce;
+      border-radius: 9px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 9px;
+      padding: 14px;
+      margin-top: 20px;
+      background: #087d42;
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: .6; cursor: wait; }
+
+    .status {
+      margin-top: 18px;
+      padding: 13px;
+      border-radius: 9px;
+      background: #f1f5f2;
+      color: #45564b;
+      font-size: 14px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    .hidden { display: none; }
+
+    .success { background: #e5f7eb; color: #087d42; }
+    .error { background: #fff0f0; color: #b42318; }
+
+    .small {
+      font-size: 12px;
+      text-align: center;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <section id="loginSection">
+      <h1>Administrator Pemilihan</h1>
+      <p>PC Ikatan Apoteker Indonesia Kabupaten Grobogan</p>
+
+      <form id="loginForm">
+        <label for="email">Email Administrator</label>
+        <input
+          id="email"
+          type="email"
+          autocomplete="username"
+          required
+          placeholder="Email admin"
+        >
+
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          placeholder="Password"
+        >
+
+        <button id="loginButton" type="submit">
+          MASUK ADMIN
+        </button>
+      </form>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <h1>Administrator</h1>
+      <p id="adminIdentity"></p>
+
+      <div id="connectionStatus" class="status">
+        Memeriksa koneksi...
+      </div>
+
+      <button id="logoutButton" type="button">
+        KELUAR
+      </button>
+    </section>
+
+    <div id="message" class="status hidden"></div>
+
+    <p class="small">
+      Sistem Administrasi Pemilihan Ketua PC IAI Grobogan
+    </p>
+  </main>
+
+  <script>
+    // ==========================================
+    // KONFIGURASI SUPABASE
+    // ==========================================
+
+    const SUPABASE_URL = "https://benuawmjmfoijioheeil.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_IA5IlDh-63orGo4Ws2xDJg_IavfKKUW";
+
+    const { createClient } = supabase;
+
+    const db = createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    // ==========================================
+    // ELEMEN HALAMAN
+    // ==========================================
+
+    const loginSection =
+      document.getElementById("loginSection");
+
+    const dashboardSection =
+      document.getElementById("dashboardSection");
+
+    const loginForm =
+      document.getElementById("loginForm");
+
+    const loginButton =
+      document.getElementById("loginButton");
+
+    const message =
+      document.getElementById("message");
+
+    const connectionStatus =
+      document.getElementById("connectionStatus");
+
+    // ==========================================
+    // PESAN STATUS
+    // ==========================================
+
+    function showMessage(text, type = "") {
+      message.textContent = text;
+      message.className = "status";
+
+      if (type) {
+        message.classList.add(type);
+      }
+
+      message.classList.remove("hidden");
+    }
+
+    function showLogin() {
+      loginSection.classList.remove("hidden");
+      dashboardSection.classList.add("hidden");
+    }
+
+    // ==========================================
+    // PEMERIKSAAN ROLE ADMIN
+    // ==========================================
+
+    async function verifyAdmin(user) {
+      const role = user?.app_metadata?.role;
+
+      if (role !== "admin") {
+        await db.auth.signOut();
+
+        throw new Error(
+          "Akun ini belum memiliki hak administrator."
+        );
+      }
+
+      return true;
+    }
+
+    // ==========================================
+    // CEK EDGE FUNCTION
+    // ==========================================
+
+    async function checkBackend() {
+      connectionStatus.textContent =
+        "Menghubungkan ke Edge Function rapid-processor...";
+
+      connectionStatus.className = "status";
+
+      const { data, error } =
+        await db.functions.invoke("rapid-processor", {
+          body: {
+            action: "health"
+          }
+        });
+
+      if (error) {
+        throw new Error(
+          "Koneksi Edge Function gagal: " + error.message
+        );
+      }
+
+      if (!data || data.success !== true) {
+        throw new Error(
+          data?.message || "Backend belum memberikan respons sukses."
+        );
+      }
+
+      connectionStatus.textContent =
+        "BERHASIL TERHUBUNG\n\n" +
+        "Backend: " + data.message + "\n" +
+        "Database: " + data.database;
+
+      connectionStatus.className =
+        "status success";
+    }
+
+    // ==========================================
+    // TAMPILKAN DASHBOARD SEMENTARA
+    // ==========================================
+
+    async function openDashboard(user) {
+      await verifyAdmin(user);
+
+      loginSection.classList.add("hidden");
+      dashboardSection.classList.remove("hidden");
+
+      document.getElementById("adminIdentity").textContent =
+        "Login sebagai: " + user.email;
+
+      await checkBackend();
+    }
+
+    // ==========================================
+    // LOGIN ADMIN
+    // ==========================================
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      loginButton.disabled = true;
+      loginButton.textContent = "MEMERIKSA LOGIN...";
+
+      message.classList.add("hidden");
+
+      try {
+        const email =
+          document.getElementById("email").value.trim();
+
+        const password =
+          document.getElementById("password").value;
+
+        const { data, error } =
+          await db.auth.signInWithPassword({
+            email,
+            password
+          });
+
+        if (error) {
+          throw error;
+        }
+
+        await openDashboard(data.user);
+
+      } catch (error) {
+        showLogin();
+
+        showMessage(
+          error.message || "Login gagal.",
+          "error"
+        );
+
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "MASUK ADMIN";
+      }
+    });
+
+    // ==========================================
+    // LOGOUT
+    // ==========================================
+
+    document
+      .getElementById("logoutButton")
+      .addEventListener("click", async () => {
+        await db.auth.signOut();
+        showLogin();
+        showMessage("Anda sudah keluar.");
+      });
+
+    // ==========================================
+    // PEMULIHAN SESI
+    // ==========================================
+
+    async function restoreSession() {
+      try {
+        const { data, error } =
+          await db.auth.getSession();
+
+        if (error) throw error;
+
+        if (data.session?.user) {
+          await openDashboard(data.session.user);
+        }
+
+      } catch (error) {
+        showLogin();
+        showMessage(error.message, "error");
+      }
+    }
+
+    restoreSession();
+  </script>
+</body>
+</html>
