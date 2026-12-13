@@ -1,6 +1,6 @@
 
 const SUPABASE_URL =
-  "https://benuawmjmfoijioheel.supabase.co";
+  "https://benuawmjmfoijioheeil.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_IA5IlDh-63orGo4Ws2xDJg_IavfKKUW";
