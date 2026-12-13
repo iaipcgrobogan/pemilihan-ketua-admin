@@ -1,4 +1,4 @@
-<style>
+
     :root {
       --red: #8e1b2d;
       --red-dark: #641322;
@@ -348,4 +348,3 @@
       .stat-label { font-size: 12px; }
       .panel { padding: 18px; }
     }
-  </style>
