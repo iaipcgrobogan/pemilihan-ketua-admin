@@ -348,3 +348,167 @@
       .stat-label { font-size: 12px; }
       .panel { padding: 18px; }
     }
+
+
+/* =====================================
+   SIDEBAR ADMINISTRATOR
+===================================== */
+
+.admin-shell {
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr);
+  min-height: calc(100vh - 76px);
+}
+
+.sidebar {
+  background: #ffffff;
+  border-right: 1px solid #d9dce1;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-heading {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #9299a2;
+  padding: 17px 12px 8px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 12px;
+  background: transparent;
+  color: #515761;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-link:hover {
+  background: #f8e9ec;
+  color: #8e1b2d;
+}
+
+.nav-link.active {
+  background: #8e1b2d;
+  color: #ffffff;
+  box-shadow: 0 4px 12px #8e1b2d30;
+}
+
+.nav-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 19px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 18px 10px 5px;
+  border-top: 1px solid #e5e7eb;
+  color: #9299a2;
+  font-size: 10px;
+  line-height: 1.8;
+  text-align: center;
+  font-weight: 700;
+}
+
+.admin-content {
+  min-width: 0;
+  padding: 28px;
+  background: #eceef1;
+}
+
+.admin-page {
+  display: none;
+}
+
+.admin-page.active {
+  display: block;
+}
+
+.page-heading {
+  margin-bottom: 23px;
+}
+
+.page-heading h2 {
+  margin: 0 0 7px;
+  color: #641322;
+  font-size: 25px;
+}
+
+.page-heading p {
+  color: #747b84;
+  margin: 0;
+  font-size: 14px;
+}
+
+.module-card {
+  background: #ffffff;
+  border: 1px solid #e0e2e5;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+}
+
+.module-card h3 {
+  color: #641322;
+  margin-top: 0;
+}
+
+.module-card p {
+  color: #747b84;
+  line-height: 1.7;
+}
+
+.module-status {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #f1f2f4;
+  border-radius: 7px;
+  color: #747b84;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid #d9dce1;
+    padding: 12px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .admin-content {
+    padding: 18px 13px;
+  }
+
+  .nav-link {
+    padding: 11px;
+  }
+}
