@@ -103,3 +103,49 @@ window.loadDashboard = loadDashboard;
 document
   .getElementById("refreshButton")
   .addEventListener("click", loadDashboard);
+
+
+/* =====================================
+   NAVIGASI SIDEBAR ADMIN
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const menuButtons =
+    document.querySelectorAll(".nav-link");
+
+  const pages =
+    document.querySelectorAll(".admin-page");
+
+  menuButtons.forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+      const target = button.dataset.page;
+
+      // Nonaktifkan seluruh menu
+      menuButtons.forEach(function (item) {
+        item.classList.remove("active");
+      });
+
+      // Sembunyikan seluruh halaman
+      pages.forEach(function (page) {
+        page.classList.remove("active");
+      });
+
+      // Aktifkan menu terpilih
+      button.classList.add("active");
+
+      // Tampilkan halaman terpilih
+      const selectedPage =
+        document.getElementById("page-" + target);
+
+      if (selectedPage) {
+        selectedPage.classList.add("active");
+      }
+
+    });
+
+  });
+
+});
