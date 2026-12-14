@@ -72,7 +72,63 @@
 
   <!-- DASHBOARD -->
 
-  <main id="dashboardSection" class="main hidden">
+  <main id="dashboardSection" class="admin-shell hidden">
+
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-heading">
+        MENU ADMINISTRATOR
+      </div>
+
+      <button class="nav-link active" data-page="dashboard">
+        <span class="nav-icon">▦</span>
+        <span>Dashboard</span>
+      </button>
+
+      <div class="sidebar-heading">DATA PEMILIHAN</div>
+
+      <button class="nav-link" data-page="import-peserta">
+        <span class="nav-icon">⇧</span>
+        <span>Manajemen Peserta</span>
+      </button>
+
+      <button class="nav-link" data-page="peserta">
+        <span class="nav-icon">♙</span>
+        <span>Data Peserta</span>
+      </button>
+
+      <button class="nav-link" data-page="kandidat">
+        <span class="nav-icon">♛</span>
+        <span>Manajemen Kandidat</span>
+      </button>
+
+      <div class="sidebar-heading">HASIL PEMILIHAN</div>
+
+      <button class="nav-link" data-page="monitoring">
+        <span class="nav-icon">◷</span>
+        <span>Monitoring Pemilihan</span>
+      </button>
+
+      <button class="nav-link" data-page="hasil">
+        <span class="nav-icon">▤</span>
+        <span>Rekap Hasil</span>
+      </button>
+
+      <div class="sidebar-footer">
+        SISTEM PEMILIHAN KETUA<br>
+        PC IAI GROBOGAN
+      </div>
+
+    </aside>
+
+    <!-- KONTEN -->
+    <div class="admin-content">
+
+      <!-- HALAMAN DASHBOARD -->
+      <section id="page-dashboard" class="admin-page active">
 
     <div class="welcome">
       <div>
@@ -199,13 +255,87 @@
       Memuat statistik pemilihan...
     </div>
 
-    <div class="footer">
+        <div class="footer">
       Sistem Administrasi Pemilihan Ketua PC IAI Grobogan<br>
       Dashboard Administrator
     </div>
 
-  
-  </main>
+      </section>
+
+      <!-- HALAMAN MANAJEMEN PESERTA -->
+      <section id="page-import-peserta" class="admin-page">
+        <div class="page-heading">
+          <h2>Manajemen Peserta</h2>
+          <p>Impor data peserta melalui Excel atau CSV.</p>
+        </div>
+
+        <div class="module-card">
+          <h3>Impor Peserta Massal</h3>
+          <p>Fitur upload, validasi ID duplikat, pratinjau, dan impor data akan ditempatkan di sini.</p>
+          <div class="module-status">MODUL SIAP DIKEMBANGKAN</div>
+        </div>
+      </section>
+
+      <!-- HALAMAN DATA PESERTA -->
+      <section id="page-peserta" class="admin-page">
+        <div class="page-heading">
+          <h2>Data Peserta</h2>
+          <p>Pencarian, pengeditan, status peserta, dan reset akses.</p>
+        </div>
+
+        <div class="module-card">
+          <h3>Database Peserta Pemilihan</h3>
+          <p>Tabel peserta dan pengelolaan akun akan ditempatkan di sini.</p>
+          <div class="module-status">MODUL SIAP DIKEMBANGKAN</div>
+        </div>
+      </section>
+
+      <!-- HALAMAN KANDIDAT -->
+      <section id="page-kandidat" class="admin-page">
+        <div class="page-heading">
+          <h2>Manajemen Kandidat</h2>
+          <p>Pengelolaan identitas, foto, visi, dan misi kandidat.</p>
+        </div>
+
+        <div class="module-card">
+          <h3>Database Kandidat</h3>
+          <p>Form tambah, edit, dan pengelolaan kandidat akan ditempatkan di sini.</p>
+          <div class="module-status">MODUL SIAP DIKEMBANGKAN</div>
+        </div>
+      </section>
+
+      <!-- HALAMAN MONITORING -->
+      <section id="page-monitoring" class="admin-page">
+        <div class="page-heading">
+          <h2>Monitoring Pemilihan</h2>
+          <p>Memantau peserta yang sudah dan belum menggunakan hak pilih.</p>
+        </div>
+
+        <div class="module-card">
+          <h3>Status Partisipasi Peserta</h3>
+          <p>Daftar peserta dan status pemilihan akan ditempatkan di sini.</p>
+          <div class="module-status">MODUL SIAP DIKEMBANGKAN</div>
+        </div>
+      </section>
+
+      <!-- HALAMAN REKAP HASIL -->
+      <section id="page-hasil" class="admin-page">
+        <div class="page-heading">
+          <h2>Rekap Hasil Pemilihan</h2>
+          <p>Perolehan suara kandidat dan ekspor laporan.</p>
+        </div>
+
+        <div class="module-card">
+          <h3>Hasil Perolehan Suara</h3>
+          <p>Grafik suara, rekapitulasi, dan ekspor laporan akan ditempatkan di sini.</p>
+          <div class="module-status">MODUL SIAP DIKEMBANGKAN</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+</main>
 
   <!-- KONFIGURASI SUPABASE -->
   <script src="assets/js/supabase.js"></script>
