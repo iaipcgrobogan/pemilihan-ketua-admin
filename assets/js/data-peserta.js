@@ -145,7 +145,7 @@
 
       tableBody.innerHTML = `
         <tr>
-          <td colspan="6">
+          <td colspan="7">
             Data peserta tidak ditemukan.
           </td>
         </tr>
@@ -268,7 +268,7 @@
 
     tableBody.innerHTML = `
       <tr>
-        <td colspan="6">
+        <td colspan="7">
           Mengambil data peserta...
         </td>
       </tr>
@@ -318,7 +318,7 @@
 
       tableBody.innerHTML = `
         <tr>
-          <td colspan="6">
+          <td colspan="7">
             Gagal memuat data peserta.
           </td>
         </tr>
@@ -436,6 +436,297 @@
 
     });
 
+
+  // =====================================
+  // MODAL EDIT PESERTA
+  // =====================================
+
+  const editModal =
+    document.getElementById("editPesertaModal");
+
+  const editForm =
+    document.getElementById("editPesertaForm");
+
+  const editId =
+    document.getElementById("editPesertaId");
+
+  const editIdPemilih =
+    document.getElementById("editIdPemilih");
+
+  const editNama =
+    document.getElementById("editNamaPeserta");
+
+  const saveEditButton =
+    document.getElementById("saveEditPeserta");
+
+
+  function closeEditModal() {
+
+    editModal.classList.add("hidden");
+
+    editForm.reset();
+
+  }
+
+
+  function openEditModal(button) {
+
+    editId.value = button.dataset.id;
+
+    editIdPemilih.value =
+      button.dataset.idpemilih;
+
+    editNama.value =
+      button.dataset.nama;
+
+    editModal.classList.remove("hidden");
+
+  }
+
+
+  document
+    .getElementById("closeEditPeserta")
+    .addEventListener("click", closeEditModal);
+
+
+  document
+    .getElementById("cancelEditPeserta")
+    .addEventListener("click", closeEditModal);
+
+
+  editModal.addEventListener("click", function(event) {
+
+    if (event.target === editModal) {
+      closeEditModal();
+    }
+
+  });
+
+
+  // =====================================
+  // SIMPAN PERUBAHAN PESERTA
+  // =====================================
+
+  editForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const id = editId.value;
+
+    const id_pemilih =
+      editIdPemilih.value.trim().toUpperCase();
+
+    const nama =
+      editNama.value.trim();
+
+    if (!id_pemilih || !nama) {
+      alert("ID Pemilih dan nama wajib diisi.");
+      return;
+    }
+
+    saveEditButton.disabled = true;
+
+    saveEditButton.textContent = "Menyimpan...";
+
+    try {
+
+      const { data, error } =
+        await window.db.functions.invoke(
+          "rapid-processor",
+          {
+            body: {
+              action: "updatePemilih",
+              id: id,
+              id_pemilih: id_pemilih,
+              nama: nama
+            }
+          }
+        );
+
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      if (!data || data.success !== true) {
+        throw new Error(
+          data?.message || "Gagal mengubah peserta."
+        );
+      }
+
+      closeEditModal();
+
+      alert(data.message);
+
+      await loadDataPeserta();
+
+    } catch (error) {
+
+      console.error("Edit peserta:", error);
+
+      alert(error.message);
+
+    } finally {
+
+      saveEditButton.disabled = false;
+
+      saveEditButton.textContent =
+        "Simpan Perubahan";
+
+    }
+
+  });
+
+
+  // =====================================
+  // TOMBOL AKSI TABEL
+  // =====================================
+
+  tableBody.addEventListener("click", async function(event) {
+
+    const button =
+      event.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const action = button.dataset.action;
+
+    const id = button.dataset.id;
+
+    // ---------------------------------
+    // EDIT
+    // ---------------------------------
+
+    if (action === "edit") {
+
+      openEditModal(button);
+
+      return;
+
+    }
+
+    // ---------------------------------
+    // AKTIFKAN / NONAKTIFKAN
+    // ---------------------------------
+
+    if (action === "status") {
+
+      const currentlyActive =
+        button.dataset.aktif === "true";
+
+      const nextStatus = !currentlyActive;
+
+      const nama =
+        button.closest("tr").children[2].textContent.trim();
+
+      const confirmation = confirm(
+        nextStatus
+          ? `Aktifkan kembali peserta ${nama}?`
+          : `Nonaktifkan peserta ${nama}? Peserta tidak dapat login selama status nonaktif.`
+      );
+
+      if (!confirmation) return;
+
+      button.disabled = true;
+
+      try {
+
+        const { data, error } =
+          await window.db.functions.invoke(
+            "rapid-processor",
+            {
+              body: {
+                action: "setStatusPemilih",
+                id: id,
+                status_aktif: nextStatus
+              }
+            }
+          );
+
+        if (error) {
+          throw new Error(error.message);
+        }
+
+        if (!data || data.success !== true) {
+          throw new Error(
+            data?.message || "Gagal mengubah status."
+          );
+        }
+
+        alert(data.message);
+
+        await loadDataPeserta();
+
+      } catch (error) {
+
+        console.error("Status peserta:", error);
+
+        alert(error.message);
+
+        button.disabled = false;
+
+      }
+
+      return;
+
+    }
+
+    // ---------------------------------
+    // HAPUS
+    // ---------------------------------
+
+    if (action === "delete") {
+
+      const nama =
+        button.dataset.nama;
+
+      const confirmation = confirm(
+        `Yakin menghapus peserta ${nama} secara permanen?\n\nData yang dihapus tidak dapat dikembalikan. Peserta yang sudah memilih tidak dapat dihapus.`
+      );
+
+      if (!confirmation) return;
+
+      button.disabled = true;
+
+      try {
+
+        const { data, error } =
+          await window.db.functions.invoke(
+            "rapid-processor",
+            {
+              body: {
+                action: "deletePemilih",
+                id: id
+              }
+            }
+          );
+
+        if (error) {
+          throw new Error(error.message);
+        }
+
+        if (!data || data.success !== true) {
+          throw new Error(
+            data?.message || "Gagal menghapus peserta."
+          );
+        }
+
+        alert(data.message);
+
+        await loadDataPeserta();
+
+      } catch (error) {
+
+        console.error("Hapus peserta:", error);
+
+        alert(error.message);
+
+        button.disabled = false;
+
+      }
+
+    }
+
+  });
 
   // =====================================
   // AKSES GLOBAL
