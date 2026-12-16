@@ -721,3 +721,168 @@
     width: 100%;
   }
 }
+
+
+/* =========================================
+   MODUL DATA PESERTA
+========================================= */
+
+.peserta-card {
+  overflow: hidden;
+}
+
+.peserta-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.peserta-toolbar h3 {
+  margin-bottom: 7px;
+}
+
+.peserta-toolbar p {
+  margin: 0;
+}
+
+.peserta-search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.peserta-search input {
+  flex: 1;
+  min-width: 180px;
+  padding: 13px 15px;
+  border: 1px solid #d9dce1;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.peserta-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.peserta-summary > div {
+  background: #f5f6f8;
+  border: 1px solid #e0e2e5;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.peserta-summary span {
+  display: block;
+  color: #747b84;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.peserta-summary strong {
+  display: block;
+  color: #641322;
+  font-size: 24px;
+}
+
+.peserta-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e0e2e5;
+  border-radius: 10px;
+}
+
+.peserta-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  background: white;
+  font-size: 13px;
+}
+
+.peserta-table th {
+  background: #641322;
+  color: white;
+  padding: 14px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.peserta-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #e9eaed;
+}
+
+.peserta-table tbody tr:hover {
+  background: #faf4f5;
+}
+
+.peserta-id {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.peserta-badge {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.peserta-badge.aktif {
+  background: #e3f5eb;
+  color: #188653;
+}
+
+.peserta-badge.nonaktif {
+  background: #fce7e7;
+  color: #b42318;
+}
+
+.peserta-badge.memilih {
+  background: #e3f5eb;
+  color: #188653;
+}
+
+.peserta-badge.belum {
+  background: #f1f2f4;
+  color: #647080;
+}
+
+.peserta-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.peserta-pagination span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #641322;
+}
+
+@media(max-width: 600px) {
+
+  .peserta-search {
+    flex-direction: column;
+  }
+
+  .peserta-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .peserta-pagination {
+    justify-content: center;
+  }
+
+}
