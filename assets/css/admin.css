@@ -886,3 +886,127 @@
   }
 
 }
+
+
+/* =========================================
+   TOMBOL AKSI PESERTA
+========================================= */
+
+.peserta-action-cell {
+  min-width: 245px;
+  white-space: nowrap;
+}
+
+.peserta-action {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.peserta-action:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.peserta-action.edit {
+  background: #e8eefc;
+  color: #2455a4;
+}
+
+.peserta-action.status {
+  background: #fff1d8;
+  color: #946000;
+}
+
+.peserta-action.delete {
+  background: #fde8e8;
+  color: #b42318;
+}
+
+.peserta-action:hover {
+  filter: brightness(.95);
+}
+
+
+/* =========================================
+   MODAL EDIT PESERTA
+========================================= */
+
+.peserta-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(20, 20, 20, .55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.peserta-modal.hidden {
+  display: none;
+}
+
+.peserta-modal-content {
+  background: white;
+  width: 100%;
+  max-width: 480px;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.2);
+}
+
+.peserta-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.peserta-modal-header h3 {
+  margin: 0;
+  color: #641322;
+}
+
+.peserta-close {
+  border: none;
+  background: transparent;
+  font-size: 27px;
+  color: #747b84;
+  cursor: pointer;
+}
+
+.peserta-modal-content label {
+  display: block;
+  margin: 14px 0 7px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.peserta-modal-content input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d9dce1;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.peserta-modal-note {
+  margin-top: 12px;
+  padding: 10px;
+  background: #f1f2f4;
+  color: #747b84;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.peserta-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
