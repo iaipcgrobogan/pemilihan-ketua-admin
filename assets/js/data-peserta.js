@@ -188,8 +188,43 @@
           </td>
 
           <td>
-            ${formatDate(item.created_at)}
-          </td>
+  ${formatDate(item.created_at)}
+</td>
+
+<td class="peserta-action-cell">
+
+  <button
+    type="button"
+    class="peserta-action edit"
+    data-action="edit"
+    data-id="${escapeHTML(item.id)}"
+    data-idpemilih="${escapeHTML(item.id_pemilih)}"
+    data-nama="${escapeHTML(item.nama)}"
+  >
+    Edit
+  </button>
+
+  <button
+    type="button"
+    class="peserta-action status"
+    data-action="status"
+    data-id="${escapeHTML(item.id)}"
+    data-aktif="${item.status_aktif ? "true" : "false"}"
+  >
+    ${item.status_aktif ? "Nonaktifkan" : "Aktifkan"}
+  </button>
+
+  <button
+    type="button"
+    class="peserta-action delete"
+    data-action="delete"
+    data-id="${escapeHTML(item.id)}"
+    data-nama="${escapeHTML(item.nama)}"
+  >
+    Hapus
+  </button>
+
+</td>
 
         </tr>
       `;
