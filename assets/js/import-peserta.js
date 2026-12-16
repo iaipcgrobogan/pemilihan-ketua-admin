@@ -370,9 +370,69 @@
         );
       }
 
+      
+      // 1. Validasi format Excel
       selectedRows = validateRows(nonEmptyRows);
 
+      // 2. Ambil ID yang formatnya sudah benar
+      const idsToCheck = [
+        ...new Set(
+          selectedRows
+            .filter(item =>
+              /^[A-Z0-9_-]{3,30}$/.test(item.id_pemilih)
+            )
+            .map(item => item.id_pemilih)
+        )
+      ];
+
+      // 3. Cocokkan ID dengan database Supabase
+      if (idsToCheck.length > 0) {
+
+        const { data, error } =
+          await window.db.functions.invoke(
+            "rapid-processor",
+            {
+              body: {
+                action: "checkPemilihDuplicates",
+                ids: idsToCheck
+              }
+            }
+          );
+
+        if (error) {
+          throw new Error(
+            "Gagal memeriksa ID ke database: " + error.message
+          );
+        }
+
+        if (!data || data.success !== true) {
+          throw new Error(
+            data?.message || "Pemeriksaan ID database gagal."
+          );
+        }
+
+        const duplicateSet = new Set(
+          data.duplicate_ids || []
+        );
+
+        // 4. Tandai ID yang sudah terdaftar
+        selectedRows.forEach(item => {
+
+          if (duplicateSet.has(item.id_pemilih)) {
+
+            item.errors.push(
+              "ID SUDAH TERDAFTAR DI DATABASE"
+            );
+
+          }
+
+        });
+
+      }
+
+      // 5. Tampilkan hasil pemeriksaan
       renderPreview();
+
 
       const invalidCount = selectedRows.filter(
         item => item.errors.length > 0
