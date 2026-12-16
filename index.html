@@ -458,6 +458,50 @@
 <!-- IMPOR PESERTA -->
 <script src="assets/js/import-peserta.js"></script>
 
+<!-- PERBAIKAN NAVIGASI HALAMAN ADMIN -->
+<script>
+(function () {
+  function activatePage(pageName) {
+    const targetPage = document.getElementById("page-" + pageName);
+
+    if (!targetPage) {
+      console.error("Halaman tidak ditemukan:", "page-" + pageName);
+      return;
+    }
+
+    // Aktifkan halaman yang dipilih
+    document.querySelectorAll(".admin-page").forEach(function (page) {
+      page.classList.toggle("active", page === targetPage);
+    });
+
+    // Aktifkan menu sidebar yang sesuai
+    document.querySelectorAll(".nav-link[data-page]").forEach(function (button) {
+      button.classList.toggle(
+        "active",
+        button.dataset.page === pageName
+      );
+    });
+  }
+
+  // Klik menu sidebar
+  document.addEventListener("click", function (event) {
+    const button = event.target.closest(".nav-link[data-page]");
+
+    if (!button) return;
+
+    activatePage(button.dataset.page);
+  }, true);
+
+  // Saat halaman pertama kali dibuka
+  const activeMenu = document.querySelector(
+    ".nav-link.active[data-page]"
+  );
+
+  activatePage(
+    activeMenu ? activeMenu.dataset.page : "dashboard"
+  );
+})();
+</script>
 
 </body>
 </html>
