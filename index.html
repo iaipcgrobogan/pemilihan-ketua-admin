@@ -260,21 +260,126 @@
       Dashboard Administrator
     </div>
 
-      </section>
+      
+<!-- HALAMAN MANAJEMEN PESERTA -->
+<section id="page-import-peserta" class="admin-page">
 
-      <!-- HALAMAN MANAJEMEN PESERTA -->
-      <section id="page-import-peserta" class="admin-page">
-        <div class="page-heading">
-          <h2>Manajemen Peserta</h2>
-          <p>Impor data peserta melalui Excel atau CSV.</p>
+  <div class="page-heading">
+    <h2>Manajemen Peserta</h2>
+    <p>Impor data peserta melalui Excel atau CSV.</p>
+  </div>
+
+  <div class="module-card import-card">
+
+    <h3>Impor Peserta Massal</h3>
+
+    <p>
+      Unggah file Excel (.xlsx) atau CSV yang berisi
+      ID Pemilih, Nama, dan PIN.
+    </p>
+
+    <div class="import-instructions">
+      <strong>Ketentuan file:</strong>
+      <ul>
+        <li>Maksimal 500 peserta dalam satu kali impor.</li>
+        <li>ID Pemilih 3–30 karakter, huruf/angka, garis bawah atau strip.</li>
+        <li>Nama peserta 2–150 karakter.</li>
+        <li>PIN wajib 6 angka.</li>
+        <li>Peserta dengan ID yang sudah terdaftar akan dihitung sebagai duplikat.</li>
+      </ul>
+    </div>
+
+    <div class="import-actions">
+      <button type="button" id="downloadTemplateButton" class="import-button secondary">
+        ↓ Unduh Template Excel
+      </button>
+    </div>
+
+    <label class="upload-label" for="participantFile">
+      Pilih File Excel / CSV
+    </label>
+
+    <input
+      type="file"
+      id="participantFile"
+      accept=".xlsx,.xls,.csv"
+    >
+
+    <div id="fileInfo" class="file-info">
+      Belum ada file dipilih.
+    </div>
+
+    <div class="import-actions">
+      <button
+        type="button"
+        id="previewImportButton"
+        class="import-button"
+        disabled
+      >
+        Periksa dan Tampilkan Data
+      </button>
+    </div>
+
+    <div id="importMessage" class="import-message hidden"></div>
+
+    <div id="importPreview" class="import-preview hidden">
+
+      <div class="preview-summary">
+        <div>
+          <span>Total data</span>
+          <strong id="previewTotal">0</strong>
         </div>
 
-        <div class="module-card">
-          <h3>Impor Peserta Massal</h3>
-          <p>Fitur upload, validasi ID duplikat, pratinjau, dan impor data akan ditempatkan di sini.</p>
-          <div class="module-status">MODUL SIAP DIKEMBANGKAN</div>
+        <div>
+          <span>Data valid</span>
+          <strong id="previewValid">0</strong>
         </div>
-      </section>
+
+        <div>
+          <span>Data bermasalah</span>
+          <strong id="previewInvalid">0</strong>
+        </div>
+      </div>
+
+      <div class="preview-table-wrap">
+        <table class="preview-table">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>ID Pemilih</th>
+              <th>Nama</th>
+              <th>PIN</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="previewTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="import-actions">
+        <button
+          type="button"
+          id="confirmImportButton"
+          class="import-button danger"
+          disabled
+        >
+          Konfirmasi dan Impor Peserta
+        </button>
+      </div>
+
+      <div class="import-note">
+        PIN tidak ditampilkan pada pratinjau. PIN akan dikirim ke
+        backend dan disimpan sebagai hash di database.
+      </div>
+
+    </div>
+
+    <div id="importResult" class="import-result hidden"></div>
+
+  </div>
+</section>
+
 
       <!-- HALAMAN DATA PESERTA -->
       <section id="page-peserta" class="admin-page">
