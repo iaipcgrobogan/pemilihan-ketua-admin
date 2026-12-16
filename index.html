@@ -388,11 +388,120 @@
           <p>Pencarian, pengeditan, status peserta, dan reset akses.</p>
         </div>
 
-        <div class="module-card">
-          <h3>Database Peserta Pemilihan</h3>
-          <p>Tabel peserta dan pengelolaan akun akan ditempatkan di sini.</p>
-          <div class="module-status">MODUL SIAP DIKEMBANGKAN</div>
+        
+        <div class="module-card peserta-card">
+
+          <div class="peserta-toolbar">
+
+            <div>
+              <h3>Database Peserta Pemilihan</h3>
+              <p>
+                Pencarian dan pemantauan seluruh peserta pemilihan.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="refreshPesertaButton"
+              class="import-button secondary"
+            >
+              ↻ Perbarui Data
+            </button>
+
+          </div>
+
+          <div class="peserta-search">
+
+            <input
+              type="search"
+              id="searchPeserta"
+              placeholder="Cari berdasarkan ID pemilih atau nama..."
+            >
+
+            <button
+              type="button"
+              id="searchPesertaButton"
+              class="import-button"
+            >
+              Cari Peserta
+            </button>
+
+          </div>
+
+          <div id="pesertaMessage" class="import-message hidden"></div>
+
+          <div class="peserta-summary">
+            <div>
+              <span>Total ditemukan</span>
+              <strong id="pesertaTotal">0</strong>
+            </div>
+
+            <div>
+              <span>Peserta aktif</span>
+              <strong id="pesertaAktif">0</strong>
+            </div>
+
+            <div>
+              <span>Peserta nonaktif</span>
+              <strong id="pesertaNonaktif">0</strong>
+            </div>
+          </div>
+
+          <div class="peserta-table-wrap">
+
+            <table class="peserta-table">
+
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>ID Pemilih</th>
+                  <th>Nama Peserta</th>
+                  <th>Status Akun</th>
+                  <th>Status Memilih</th>
+                  <th>Tanggal Terdaftar</th>
+                </tr>
+              </thead>
+
+              <tbody id="pesertaTableBody">
+                <tr>
+                  <td colspan="6">
+                    Memuat data peserta...
+                  </td>
+                </tr>
+              </tbody>
+
+            </table>
+
+          </div>
+
+          <div class="peserta-pagination">
+
+            <button
+              type="button"
+              id="pesertaPrevButton"
+              class="import-button secondary"
+              disabled
+            >
+              ← Sebelumnya
+            </button>
+
+            <span id="pesertaPageInfo">
+              Halaman 1
+            </span>
+
+            <button
+              type="button"
+              id="pesertaNextButton"
+              class="import-button secondary"
+              disabled
+            >
+              Berikutnya →
+            </button>
+
+          </div>
+
         </div>
+
       </section>
 
       <!-- HALAMAN KANDIDAT -->
