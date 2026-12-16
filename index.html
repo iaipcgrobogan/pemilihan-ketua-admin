@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -584,19 +583,179 @@
 
       </section>
 
-      <!-- HALAMAN KANDIDAT -->
-      <section id="page-kandidat" class="admin-page">
-        <div class="page-heading">
-          <h2>Manajemen Kandidat</h2>
-          <p>Pengelolaan identitas, foto, visi, dan misi kandidat.</p>
+      
+<!-- HALAMAN MANAJEMEN KANDIDAT -->
+<section id="page-kandidat" class="admin-page">
+
+  <div class="page-heading">
+    <h2>Manajemen Kandidat</h2>
+    <p>Pengelolaan identitas, foto, visi, dan misi kandidat.</p>
+  </div>
+
+  <!-- FORM KANDIDAT -->
+  <div class="module-card kandidat-form-card">
+
+    <div class="kandidat-form-heading">
+      <h3 id="kandidatFormTitle">Tambah Kandidat</h3>
+      <span class="module-status">ADMINISTRATOR</span>
+    </div>
+
+    <form id="kandidatForm">
+
+      <input type="hidden" id="kandidatId">
+
+      <div class="kandidat-form-grid">
+
+        <div class="kandidat-field">
+          <label for="kandidatNomor">Nomor Urut</label>
+          <input
+            type="number"
+            id="kandidatNomor"
+            min="1"
+            max="999"
+            required
+            placeholder="Contoh: 1"
+          >
         </div>
 
-        <div class="module-card">
-          <h3>Database Kandidat</h3>
-          <p>Form tambah, edit, dan pengelolaan kandidat akan ditempatkan di sini.</p>
-          <div class="module-status">MODUL SIAP DIKEMBANGKAN</div>
+        <div class="kandidat-field">
+          <label for="kandidatNama">Nama Kandidat</label>
+          <input
+            type="text"
+            id="kandidatNama"
+            maxlength="150"
+            required
+            placeholder="Nama lengkap kandidat"
+          >
         </div>
-      </section>
+
+        <div class="kandidat-field full">
+          <label for="kandidatFoto">URL Foto Kandidat</label>
+          <input
+            type="url"
+            id="kandidatFoto"
+            placeholder="https://alamat-foto-kandidat.jpg"
+          >
+          <small>Gunakan alamat gambar HTTPS yang dapat diakses publik.</small>
+        </div>
+
+        <div class="kandidat-field full">
+          <label for="kandidatVisi">Visi Kandidat</label>
+          <textarea
+            id="kandidatVisi"
+            rows="4"
+            maxlength="5000"
+            required
+            placeholder="Tuliskan visi kandidat..."
+          ></textarea>
+        </div>
+
+        <div class="kandidat-field full">
+          <label for="kandidatMisi">Misi Kandidat</label>
+          <textarea
+            id="kandidatMisi"
+            rows="6"
+            maxlength="10000"
+            required
+            placeholder="Tuliskan misi kandidat..."
+          ></textarea>
+        </div>
+
+      </div>
+
+      <div class="kandidat-form-actions">
+
+        <button
+          type="submit"
+          id="saveKandidatButton"
+          class="kandidat-btn primary"
+        >
+          SIMPAN KANDIDAT
+        </button>
+
+        <button
+          type="button"
+          id="cancelKandidatButton"
+          class="kandidat-btn secondary hidden"
+        >
+          BATAL EDIT
+        </button>
+
+      </div>
+
+    </form>
+
+    <div id="kandidatMessage" class="system-status hidden"></div>
+
+  </div>
+
+
+  <!-- DATABASE KANDIDAT -->
+  <div class="module-card kandidat-list-card">
+
+    <div class="kandidat-list-heading">
+      <div>
+        <h3>Database Kandidat</h3>
+        <p>Daftar seluruh kandidat yang terdaftar dalam pemilihan.</p>
+      </div>
+
+      <button
+        type="button"
+        id="refreshKandidatButton"
+        class="refresh"
+      >
+        ↻ Perbarui Data
+      </button>
+    </div>
+
+    <div class="kandidat-stats">
+
+      <div>
+        <span>Total Kandidat</span>
+        <strong id="totalKandidat">0</strong>
+      </div>
+
+      <div>
+        <span>Kandidat Aktif</span>
+        <strong id="kandidatAktifCount">0</strong>
+      </div>
+
+      <div>
+        <span>Kandidat Nonaktif</span>
+        <strong id="kandidatNonaktifCount">0</strong>
+      </div>
+
+    </div>
+
+    <div id="kandidatLoading" class="system-status">
+      Memuat data kandidat...
+    </div>
+
+    <div class="kandidat-table-wrap">
+
+      <table class="kandidat-table">
+
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Foto</th>
+            <th>Nomor Urut</th>
+            <th>Nama Kandidat</th>
+            <th>Visi dan Misi</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+
+        <tbody id="kandidatTableBody"></tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
 
       <!-- HALAMAN MONITORING -->
       <section id="page-monitoring" class="admin-page">
