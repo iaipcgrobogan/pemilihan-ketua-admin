@@ -32,6 +32,53 @@
   const formTitle = document.getElementById("kandidatFormTitle");
 
 
+function normalizeFotoUrl(value) {
+
+  const url = String(value || "").trim();
+
+  if (!url) return "";
+
+  try {
+
+    const parsed = new URL(url);
+
+    if (
+      parsed.hostname === "drive.google.com" ||
+      parsed.hostname === "www.drive.google.com"
+    ) {
+
+      let fileId = "";
+
+      const match = parsed.pathname.match(
+        /\/file\/d\/([a-zA-Z0-9_-]+)/
+      );
+
+      if (match) {
+        fileId = match[1];
+      }
+
+      if (!fileId) {
+        fileId = parsed.searchParams.get("id") || "";
+      }
+
+      if (fileId) {
+        return "https://drive.google.com/thumbnail?id=" +
+          encodeURIComponent(fileId) +
+          "&sz=w1000";
+      }
+
+    }
+
+    return url;
+
+  } catch (error) {
+
+    return url;
+
+  }
+
+}
+
   // =========================================
   // UTILITAS
   // =========================================
@@ -193,7 +240,7 @@
       const foto = item.foto
         ? `<img
              class="kandidat-photo"
-             src="${escapeHTML(item.foto)}"
+             src="${escapeHTML(normalizeFotoUrl(item.foto))}"
              alt="Foto ${escapeHTML(item.nama)}"
              onerror="this.style.display='none'"
            >`
@@ -305,7 +352,7 @@
 
       nama: namaInput.value.trim(),
 
-      foto: fotoInput.value.trim(),
+      foto: normalizeFotoUrl(fotoInput.value.trim()),
 
       visi: visiInput.value.trim(),
 
