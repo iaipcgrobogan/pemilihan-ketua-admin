@@ -459,6 +459,7 @@
                   <th>Status Akun</th>
                   <th>Status Memilih</th>
                   <th>Tanggal Terdaftar</th>
+                  <th>Aksi</th>
                 </tr>
               </thead>
 
@@ -473,6 +474,85 @@
             </table>
 
           </div>
+
+          
+<div id="editPesertaModal" class="peserta-modal hidden">
+
+  <div class="peserta-modal-content">
+
+    <div class="peserta-modal-header">
+      <h3>Edit Data Peserta</h3>
+
+      <button
+        type="button"
+        id="closeEditPeserta"
+        class="peserta-close"
+      >
+        ×
+      </button>
+    </div>
+
+    <form id="editPesertaForm">
+
+      <input
+        type="hidden"
+        id="editPesertaId"
+      >
+
+      <label for="editIdPemilih">
+        ID Pemilih
+      </label>
+
+      <input
+        type="text"
+        id="editIdPemilih"
+        minlength="3"
+        maxlength="30"
+        required
+      >
+
+      <label for="editNamaPeserta">
+        Nama Peserta
+      </label>
+
+      <input
+        type="text"
+        id="editNamaPeserta"
+        minlength="2"
+        maxlength="150"
+        required
+      >
+
+      <div class="peserta-modal-note">
+        PIN tidak diubah melalui form ini.
+      </div>
+
+      <div class="peserta-modal-actions">
+
+        <button
+          type="button"
+          id="cancelEditPeserta"
+          class="import-button secondary"
+        >
+          Batal
+        </button>
+
+        <button
+          type="submit"
+          id="saveEditPeserta"
+          class="import-button"
+        >
+          Simpan Perubahan
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
 
           <div class="peserta-pagination">
 
