@@ -173,22 +173,56 @@
       total > 500;
   }
 
-  // Unduh template Excel
+  
+  // =========================================
+  // UNDUH TEMPLATE EXCEL
+  // ID PEMILIH = TEXT
+  // PIN = NUMBER, FORMAT 6 DIGIT
+  // =========================================
+
   document
     .getElementById("downloadTemplateButton")
     .addEventListener("click", function () {
-      const data = [
-        ["id_pemilih", "nama", "pin"]
-      ];
 
-      const worksheet = XLSX.utils.aoa_to_sheet(data);
+      // Sheet utama
+      const worksheet = XLSX.utils.aoa_to_sheet([
+        ["id_pemilih", "nama", "pin"]
+      ]);
+
+      // Siapkan format untuk 500 baris kosong
+      for (let row = 2; row <= 501; row++) {
+
+        // Kolom A: ID Pemilih sebagai TEXT
+        worksheet["A" + row] = {
+          t: "s",
+  v: "",
+  s: { numFmt: "@" }
+};
+
+        // Kolom B: Nama sebagai TEXT
+        worksheet["B" + row] = {
+          t: "s",
+  v: "",
+  s: { numFmt: "@" }
+};
+
+        // Kolom C: PIN sebagai NUMBER, tampil 6 digit
+        worksheet["C" + row] = {
+          t: "s",
+  v: "",
+  s: { numFmt: "000000" }
+};
+      }
+
+      worksheet["!ref"] = "A1:C501";
 
       worksheet["!cols"] = [
-        { wch: 22 },
+        { wch: 25 },
         { wch: 35 },
         { wch: 15 }
       ];
 
+      // Workbook
       const workbook = XLSX.utils.book_new();
 
       XLSX.utils.book_append_sheet(
@@ -197,10 +231,40 @@
         "Data Peserta"
       );
 
+      // Sheet petunjuk
+      const petunjuk = XLSX.utils.aoa_to_sheet([
+        ["PETUNJUK PENGISIAN TEMPLATE PESERTA"],
+        [""],
+        ["Kolom", "Format", "Ketentuan"],
+        ["id_pemilih", "TEXT", "ID Pemilih 3–30 karakter. Untuk ID angka 16 digit, jangan ubah menjadi Number."],
+        ["nama", "TEXT", "Nama peserta 2–150 karakter."],
+        ["pin", "NUMBER", "PIN 6 digit. Format tampilan 000000, termasuk jika diawali angka 0."],
+        [""],
+        ["CATATAN:"],
+        ["1. Isi data pada sheet Data Peserta, mulai baris 2."],
+        ["2. Maksimal 500 peserta dalam satu kali impor."],
+        ["3. Jangan mengubah nama kolom pada baris pertama."],
+        ["4. Utamakan menyimpan dan mengunggah file dalam format XLSX."],
+        ["5. PIN akan dikirim ke backend dan disimpan sebagai hash."]
+      ]);
+
+      petunjuk["!cols"] = [
+        { wch: 25 },
+        { wch: 15 },
+        { wch: 95 }
+      ];
+
+      XLSX.utils.book_append_sheet(
+        workbook,
+        petunjuk,
+        "Petunjuk"
+      );
+
       XLSX.writeFile(
         workbook,
         "Template_Impor_Peserta_IAI_Grobogan.xlsx"
       );
+
     });
 
   // Ketika file dipilih
