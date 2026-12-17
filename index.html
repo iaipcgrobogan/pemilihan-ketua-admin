@@ -111,10 +111,11 @@
         <span>Monitoring Pemilihan</span>
       </button>
 
-      <button class="nav-link" data-page="hasil">
-        <span class="nav-icon">▤</span>
-        <span>Rekap Hasil</span>
-      </button>
+      
+<button class="nav-link" data-page="jadwal">
+  <span class="nav-icon">◷</span>
+  <span>Pengaturan Jadwal</span>
+</button>
 
       <div class="sidebar-footer">
         SISTEM PEMILIHAN KETUA<br>
@@ -981,6 +982,124 @@
 
       </table>
 
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================
+     HALAMAN PENGATURAN JADWAL
+========================================= -->
+
+<section id="page-jadwal" class="admin-page">
+
+  <div class="page-heading">
+    <h2>Pengaturan Jadwal Pemilihan</h2>
+    <p>
+      Atur waktu pembukaan dan penutupan
+      Pemilihan Ketua PC IAI Grobogan.
+    </p>
+  </div>
+
+  <div class="module-card schedule-card">
+
+    <h3>Jadwal Pemilihan</h3>
+
+    <div class="schedule-status-box">
+      <span>Status Saat Ini</span>
+      <strong id="scheduleCurrentStatus">MEMUAT...</strong>
+    </div>
+
+    <div class="schedule-form">
+
+      <div class="schedule-field">
+        <label for="scheduleStart">
+          Waktu Mulai Pemilihan
+        </label>
+
+        <input
+          type="datetime-local"
+          id="scheduleStart"
+        >
+      </div>
+
+      <div class="schedule-field">
+        <label for="scheduleEnd">
+          Waktu Selesai Pemilihan
+        </label>
+
+        <input
+          type="datetime-local"
+          id="scheduleEnd"
+        >
+      </div>
+
+    </div>
+
+    <div class="schedule-note">
+      <strong>Perhatian:</strong>
+      Waktu mengikuti zona waktu perangkat administrator.
+      Pastikan tanggal dan jam sudah benar sebelum menyimpan.
+    </div>
+
+    <div class="schedule-actions">
+
+      <button
+        type="button"
+        id="saveDraftSchedule"
+        class="schedule-btn secondary"
+      >
+        SIMPAN DRAFT
+      </button>
+
+      <button
+        type="button"
+        id="setScheduledElection"
+        class="schedule-btn primary"
+      >
+        JADWALKAN
+      </button>
+
+      <button
+        type="button"
+        id="openElectionNow"
+        class="schedule-btn success"
+      >
+        BUKA PEMILIHAN
+      </button>
+
+      <button
+        type="button"
+        id="closeElectionNow"
+        class="schedule-btn danger"
+      >
+        TUTUP PEMILIHAN
+      </button>
+
+    </div>
+
+    <div
+      id="scheduleMessage"
+      class="system-status hidden"
+    ></div>
+
+    <div class="schedule-info">
+      <div>
+        <span>Waktu Mulai Tersimpan</span>
+        <strong id="savedScheduleStart">-</strong>
+      </div>
+
+      <div>
+        <span>Waktu Selesai Tersimpan</span>
+        <strong id="savedScheduleEnd">-</strong>
+      </div>
+
+      <div>
+        <span>Terakhir Diperbarui</span>
+        <strong id="savedScheduleUpdated">-</strong>
+      </div>
     </div>
 
   </div>
