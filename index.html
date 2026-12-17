@@ -861,19 +861,131 @@
 
 </section>
 
-      <!-- HALAMAN REKAP HASIL -->
-      <section id="page-hasil" class="admin-page">
-        <div class="page-heading">
-          <h2>Rekap Hasil Pemilihan</h2>
-          <p>Perolehan suara kandidat dan ekspor laporan.</p>
-        </div>
+      
+<!-- HALAMAN REKAP HASIL -->
+<section id="page-hasil" class="admin-page">
 
-        <div class="module-card">
-          <h3>Hasil Perolehan Suara</h3>
-          <p>Grafik suara, rekapitulasi, dan ekspor laporan akan ditempatkan di sini.</p>
-          <div class="module-status">MODUL SIAP DIKEMBANGKAN</div>
-        </div>
-      </section>
+  <div class="page-heading">
+    <h2>Rekap Hasil Pemilihan</h2>
+    <p>Perolehan suara kandidat, peringkat, dan laporan hasil pemilihan.</p>
+  </div>
+
+  <!-- RINGKASAN SUARA -->
+  <div class="stats-grid">
+
+    <article class="stat-card">
+      <div class="stat-label">Total Suara Masuk</div>
+      <div class="stat-number" id="hasilTotalSuara">-</div>
+      <div class="stat-note">Suara tersimpan di database</div>
+    </article>
+
+    <article class="stat-card green">
+      <div class="stat-label">Jumlah Kandidat</div>
+      <div class="stat-number" id="hasilJumlahKandidat">-</div>
+      <div class="stat-note">Kandidat aktif</div>
+    </article>
+
+    <article class="stat-card silver">
+      <div class="stat-label">Kandidat Teratas</div>
+      <div class="stat-number" id="hasilKandidatTeratas">-</div>
+      <div class="stat-note">Peringkat sementara</div>
+    </article>
+
+  </div>
+
+  <!-- TOMBOL AKSI -->
+  <div class="module-card hasil-toolbar">
+
+    <div>
+      <h3>Hasil Perolehan Suara</h3>
+      <p id="hasilWaktuPembaruan">
+        Belum ada data yang dimuat.
+      </p>
+    </div>
+
+    <div class="hasil-actions">
+
+      <button
+        type="button"
+        id="refreshHasilButton"
+        class="refresh">
+        ↻ Perbarui Hasil
+      </button>
+
+      <button
+        type="button"
+        id="exportHasilButton"
+        class="import-button"
+        disabled>
+        ↓ Ekspor Excel
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- STATUS -->
+  <div
+    id="hasilStatus"
+    class="system-status">
+    Klik Perbarui Hasil untuk mengambil data.
+  </div>
+
+  <!-- GRAFIK -->
+  <div class="module-card">
+
+    <h3>Grafik Perolehan Suara</h3>
+
+    <p>Perbandingan jumlah suara masing-masing kandidat.</p>
+
+    <div
+      id="hasilGrafik"
+      class="hasil-grafik">
+
+      <div class="module-status">
+        Belum ada data hasil.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- TABEL HASIL -->
+  <div class="module-card">
+
+    <h3>Rekapitulasi Suara Kandidat</h3>
+
+    <div class="hasil-table-wrap">
+
+      <table class="hasil-table">
+
+        <thead>
+          <tr>
+            <th>Peringkat</th>
+            <th>No. Urut</th>
+            <th>Nama Kandidat</th>
+            <th>Jumlah Suara</th>
+            <th>Persentase</th>
+          </tr>
+        </thead>
+
+        <tbody id="hasilTableBody">
+
+          <tr>
+            <td colspan="5">
+              Belum ada data hasil pemilihan.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
 
     </div>
   </div>
