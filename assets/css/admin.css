@@ -1734,3 +1734,12 @@
     width: 100%;
   }
 }
+
+.peserta-action.reset {
+  background: #fce8d5;
+  color: #9a4b08;
+}
+
+.peserta-action.reset:hover {
+  background: #f6d5b5;
+}
