@@ -757,19 +757,109 @@
 
 </section>
 
-      <!-- HALAMAN MONITORING -->
-      <section id="page-monitoring" class="admin-page">
-        <div class="page-heading">
-          <h2>Monitoring Pemilihan</h2>
-          <p>Memantau peserta yang sudah dan belum menggunakan hak pilih.</p>
-        </div>
+      
+<section id="page-monitoring" class="admin-page">
 
-        <div class="module-card">
-          <h3>Status Partisipasi Peserta</h3>
-          <p>Daftar peserta dan status pemilihan akan ditempatkan di sini.</p>
-          <div class="module-status">MODUL SIAP DIKEMBANGKAN</div>
-        </div>
-      </section>
+  <div class="page-heading">
+    <h2>Monitoring Pemilihan</h2>
+    <p>Memantau peserta yang sudah dan belum menggunakan hak pilih.</p>
+  </div>
+
+  <div class="module-card">
+
+    <div class="monitoring-header">
+      <div>
+        <h3>Status Partisipasi Peserta</h3>
+        <p>Data peserta dan perkembangan penggunaan hak pilih.</p>
+      </div>
+
+      <button id="refreshMonitoringButton" class="refresh">
+        ↻ Perbarui Data
+      </button>
+    </div>
+
+    <div class="monitoring-stats">
+
+      <div class="monitoring-stat">
+        <span>Total Peserta</span>
+        <strong id="monitorTotal">0</strong>
+      </div>
+
+      <div class="monitoring-stat green">
+        <span>Peserta Aktif</span>
+        <strong id="monitorAktif">0</strong>
+      </div>
+
+      <div class="monitoring-stat">
+        <span>Sudah Memilih</span>
+        <strong id="monitorSudah">0</strong>
+      </div>
+
+      <div class="monitoring-stat silver">
+        <span>Belum Memilih</span>
+        <strong id="monitorBelum">0</strong>
+      </div>
+
+    </div>
+
+    <div class="monitoring-toolbar">
+
+      <input
+        type="search"
+        id="monitoringSearch"
+        placeholder="Cari ID pemilih atau nama peserta..."
+      >
+
+      <select id="monitoringFilter">
+        <option value="semua">Semua Peserta</option>
+        <option value="sudah">Sudah Memilih</option>
+        <option value="belum">Belum Memilih</option>
+        <option value="aktif">Peserta Aktif</option>
+        <option value="nonaktif">Peserta Nonaktif</option>
+      </select>
+
+    </div>
+
+    <div class="monitoring-table-wrap">
+
+      <table class="monitoring-table">
+
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>ID Pemilih</th>
+            <th>Nama Peserta</th>
+            <th>Status Akun</th>
+            <th>Status Memilih</th>
+            <th>Tanggal Terdaftar</th>
+          </tr>
+        </thead>
+
+        <tbody id="monitoringTableBody">
+          <tr>
+            <td colspan="6" class="monitor-empty">
+              Memuat data peserta...
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="monitoring-pagination">
+      <button id="monitorPrev" disabled>← Sebelumnya</button>
+      <span id="monitorPageInfo">Halaman 0</span>
+      <button id="monitorNext" disabled>Berikutnya →</button>
+    </div>
+
+    <div id="monitoringStatus" class="system-status">
+      Menunggu data monitoring...
+    </div>
+
+  </div>
+
+</section>
 
       <!-- HALAMAN REKAP HASIL -->
       <section id="page-hasil" class="admin-page">
