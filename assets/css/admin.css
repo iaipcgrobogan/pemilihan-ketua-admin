@@ -1272,3 +1272,181 @@
   }
 
 }
+
+
+/* =========================================
+   MONITORING PEMILIHAN
+========================================= */
+
+.monitoring-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.monitoring-header h3 {
+  margin: 0 0 7px;
+  color: #641322;
+}
+
+.monitoring-header p {
+  margin: 0;
+  color: #747b84;
+  font-size: 13px;
+}
+
+.monitoring-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.monitoring-stat {
+  padding: 19px;
+  background: #f4f5f6;
+  border: 1px solid #e0e2e5;
+  border-radius: 11px;
+}
+
+.monitoring-stat span {
+  display: block;
+  color: #747b84;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.monitoring-stat strong {
+  color: #641322;
+  font-size: 26px;
+}
+
+.monitoring-stat.green strong {
+  color: #188653;
+}
+
+.monitoring-stat.silver strong {
+  color: #69717c;
+}
+
+.monitoring-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.monitoring-toolbar input,
+.monitoring-toolbar select {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #d9dce1;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 13px;
+}
+
+.monitoring-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e0e2e5;
+  border-radius: 10px;
+}
+
+.monitoring-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: #fff;
+}
+
+.monitoring-table th {
+  background: #641322;
+  color: #fff;
+  padding: 14px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.monitoring-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #eceef0;
+}
+
+.monitoring-table tbody tr:hover {
+  background: #faf3f5;
+}
+
+.monitor-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.monitor-badge.aktif,
+.monitor-badge.sudah {
+  background: #e2f5eb;
+  color: #188653;
+}
+
+.monitor-badge.nonaktif {
+  background: #fce8e8;
+  color: #a52626;
+}
+
+.monitor-badge.belum {
+  background: #f1f2f4;
+  color: #626b76;
+}
+
+.monitor-empty {
+  text-align: center;
+  color: #747b84;
+  padding: 30px !important;
+}
+
+.monitoring-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 12px;
+  color: #747b84;
+}
+
+.monitoring-pagination button {
+  border: 1px solid #d9dce1;
+  background: #fff;
+  color: #641322;
+  border-radius: 7px;
+  padding: 9px 13px;
+  font-weight: 600;
+}
+
+.monitoring-pagination button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+@media(max-width: 800px) {
+  .monitoring-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .monitoring-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .monitoring-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
