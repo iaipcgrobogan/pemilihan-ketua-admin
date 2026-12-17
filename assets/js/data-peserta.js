@@ -205,6 +205,16 @@
   </button>
 
   <button
+  type="button"
+  class="peserta-action reset"
+  data-action="reset"
+  data-id="${escapeHTML(item.id)}"
+  data-nama="${escapeHTML(item.nama)}"
+>
+  Reset PIN
+</button>
+
+  <button
     type="button"
     class="peserta-action status"
     data-action="status"
@@ -605,6 +615,70 @@
     }
 
     // ---------------------------------
+// RESET PIN PESERTA
+// ---------------------------------
+
+if (action === "reset") {
+
+  const nama = button.dataset.nama;
+
+  const confirmation = confirm(
+    `Reset PIN peserta ${nama}?\n\n` +
+    `PIN baru akan menjadi 123456.\n` +
+    `Peserta harus login kembali menggunakan PIN tersebut.`
+  );
+
+  if (!confirmation) return;
+
+  button.disabled = true;
+  button.textContent = "Mereset...";
+
+  try {
+
+    const { data, error } =
+      await window.db.functions.invoke(
+        "rapid-processor",
+        {
+          body: {
+            action: "resetPinPemilih",
+            id: id
+          }
+        }
+      );
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    if (!data || data.success !== true) {
+      throw new Error(
+        data?.message || "Gagal mereset PIN peserta."
+      );
+    }
+
+    alert(
+      `${data.message}\n\n` +
+      `ID Peserta: ${nama}\n` +
+      `PIN baru: 123456`
+    );
+
+    await loadDataPeserta();
+
+  } catch (error) {
+
+    console.error("Reset PIN:", error);
+
+    alert(error.message);
+
+    button.disabled = false;
+    button.textContent = "Reset PIN";
+
+  }
+
+  return;
+}
+     
+     // ---------------------------------
     // AKTIFKAN / NONAKTIFKAN
     // ---------------------------------
 
